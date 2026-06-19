@@ -1,0 +1,434 @@
+/* =========================
+   ESTILOS GENERALES
+========================= */
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#f5fdfd;
+    margin:0;
+    padding:0;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+.login-body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(
+        135deg,
+        #f5fdfd,
+        #dffcf9
+    );
+}
+
+.login-card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    width:100%;
+    max-width:450px;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+    animation:fadeIn .8s ease;
+}
+
+.login-card h1{
+    color:#05a89d;
+    font-weight:700;
+}
+
+.login-card p{
+    color:#666;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn-wallet{
+    background:#12d6c5;
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-wallet:hover{
+    background:#0cb3a5;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-brand{
+    color:#05a89d !important;
+    font-weight:700;
+    font-size:1.5rem;
+}
+
+/* =========================
+   TARJETAS PRINCIPALES
+========================= */
+
+.card-wallet{
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(
+        135deg,
+        #12d6c5,
+        #05a89d
+    );
+    color:white;
+    min-height:220px;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(18,214,197,.25);
+}
+
+.card-wallet:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(18,214,197,.35);
+}
+
+.card-wallet h3{
+    font-weight:700;
+    margin:15px 0;
+}
+
+/* =========================
+   TARJETAS PNG
+========================= */
+
+.wallet-card-container{
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    transition:.4s;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.wallet-card-container:hover{
+    transform:translateY(-6px);
+}
+
+.wallet-card-img{
+    width:100%;
+    display:block;
+    border-radius:25px;
+}
+
+.wallet-card-overlay{
+    position:absolute;
+    inset:0;
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    color:white;
+    background:linear-gradient(
+        rgba(0,0,0,.05),
+        rgba(0,0,0,.45)
+    );
+}
+
+.wallet-card-overlay h3{
+    font-size:1.8rem;
+    font-weight:700;
+}
+
+.wallet-card-overlay p{
+    letter-spacing:2px;
+}
+
+.wallet-card-overlay small{
+    opacity:.9;
+}
+
+/* =========================
+   USUARIO
+========================= */
+
+.user-preview{
+    text-align:left;
+    margin-bottom:25px;
+}
+
+.user-preview h5{
+    margin:0;
+    font-weight:600;
+    color:#333;
+}
+
+.change-user{
+    text-decoration:none;
+    font-size:14px;
+    color:#12d6c5;
+}
+
+.change-user:hover{
+    color:#05a89d;
+    text-decoration:underline;
+}
+
+/* =========================
+   DESTINATARIOS
+========================= */
+
+.card-destinatario{
+    padding:25px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.card-destinatario:hover{
+    transform:translateY(-4px);
+}
+
+.destinatarios-card{
+    width:100%;
+    max-width:1500px;
+    margin:auto;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus{
+    border-color:#12d6c5;
+    box-shadow:0 0 10px rgba(18,214,197,.3);
+}
+
+/* =========================
+   TABLAS
+========================= */
+
+.table{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:#12d6c5;
+    color:white;
+}
+
+.movimientos-card{
+    width:100%;
+    max-width:1500px;
+    margin:auto;
+    padding:40px;
+    border-radius:25px;
+}
+
+.movimientos-card th{
+    font-weight:700;
+}
+
+.movimientos-card td{
+    vertical-align:middle;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-content{
+    border-radius:25px;
+    border:none;
+    overflow:hidden;
+}
+
+.modal-header{
+    background:#12d6c5;
+    color:white;
+}
+
+.modal-body{
+    padding:30px;
+}
+
+#cardImage{
+    width:100%;
+    max-width:80%;
+    height:auto;
+    object-fit:contain;
+    border-radius:20px;
+    transition:.4s;
+}
+
+#cardImage:hover{
+    transform:scale(1.02);
+}
+
+#cardInfo{
+    font-size:18px;
+    margin-top:20px;
+}
+
+/* =========================
+   PÁGINAS AMPLIAS
+========================= */
+
+.transfer-card{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:45px;
+}
+
+.deposit-card{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    padding:45px;
+}
+
+.confirm-card{
+    width:100%;
+    max-width:1300px;
+    margin:auto;
+    padding:45px;
+}
+
+.success-card{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    padding:45px;
+}
+
+/* =========================
+   RESÚMENES
+========================= */
+
+.success-resumen,
+.confirm-resumen-card{
+    background:#f8f9fa;
+    border-radius:20px;
+    padding:35px;
+}
+
+.success-resumen h5,
+.confirm-resumen-card h5{
+    margin-bottom:25px;
+}
+
+.success-resumen p,
+.confirm-resumen-card p{
+    font-size:18px;
+    margin-bottom:15px;
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #e9ecef;
+    padding-bottom:10px;
+}
+
+.success-resumen strong,
+.confirm-resumen-card strong{
+    color:#495057;
+}
+
+.confirm-origin-card{
+    border-radius:18px;
+}
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .login-card{
+        width:90%;
+        padding:30px;
+    }
+
+    .card-wallet{
+        min-height:auto;
+    }
+
+    .transfer-card,
+    .deposit-card,
+    .confirm-card,
+    .success-card,
+    .movimientos-card{
+        padding:25px;
+    }
+
+}
+
+/* =========================
+   OPTIMIZACIÓN PC
+========================= */
+
+@media(min-width:1200px){
+
+    .container{
+        max-width:1600px;
+    }
+
+    .form-control{
+        min-height:55px;
+        font-size:17px;
+    }
+
+    .btn-wallet,
+    .btn-secondary{
+        min-height:55px;
+        font-size:17px;
+    }
+
+    .transfer-card{
+        max-width:1500px;
+    }
+
+    .deposit-card{
+        max-width:1300px;
+    }
+
+    .confirm-card{
+        max-width:1500px;
+    }
+
+    .success-card{
+        max-width:1400px;
+    }
+
+    .success-resumen p,
+    .confirm-resumen-card p{
+        font-size:20px;
+    }
+
+}

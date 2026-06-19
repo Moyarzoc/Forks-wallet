@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Depósitos | Forks Wallet</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-info">
+            FORKS
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- CONTENIDO -->
+
+<div class="container-fluid py-5 px-4 px-lg-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-lg-10 col-xl-8 col-xxl-7">
+
+<div class="login-card deposit-card">
+                <h2 class="text-center mb-4">Realizar Depósito</h2>
+
+ <div class="card border-0 bg-light mb-4">
+
+    <div class="card-body text-center">
+
+        <small class="text-muted">
+            Saldo Disponible
+        </small>
+
+        <h3
+            id="saldoActual"
+            class="mt-2 text-success">
+        </h3>
+
+    </div>
+
+</div>
+
+                <form id="depositForm">
+
+                    <div class="mb-4">
+
+                        <label class="form-label">Monto a Depositar</label>
+
+                        <input
+                            type="number"
+                            id="monto"
+                            class="form-control"
+                            placeholder="Ingrese monto"
+                            min="1"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-wallet w-100">
+
+                        Realizar Depósito
+
+                    </button>
+
+                    <a
+                        href="menu.html"
+                        class="btn btn-secondary w-100 mt-3">
+
+                        Volver al Menú
+
+                    </a>
+
+                </form>
+
+                <div
+                    id="mensaje"
+                    class="mt-4">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/wallet.js"></script>
+
+<script>
+
+/* Script para mostrar el saldo actual */
+
+let saldo =
+Number(
+localStorage.getItem("saldoDebito")
+);
+
+document.getElementById("saldoActual").innerHTML =
+saldo.toLocaleString(
+"es-CL",
+{
+style:"currency",
+currency:"CLP"
+}
+);
+
+/* Depósito */
+
+document
+.getElementById("depositForm")
+.addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+let monto =
+Number(
+document.getElementById("monto").value
+);
+
+if(monto <= 0){
+
+document.getElementById("mensaje").innerHTML =
+'<div class="alert alert-danger">Ingrese un monto válido.</div>';
+
+return;
+
+}
+
+/* Para mantener el saldo actualizado */
+
+saldo += monto;
+
+localStorage.setItem(
+"saldoDebito",
+saldo
+);
+
+/* Registrar transacciones */
+
+let movimientos =
+JSON.parse(
+localStorage.getItem("movimientos")
+) || [];
+
+movimientos.unshift({
+
+tipo:"Depósito",
+
+detalle:"Abono a cuenta",
+
+monto:monto,
+
+fecha:
+new Date().toLocaleDateString("es-CL")
+
+});
+
+localStorage.setItem(
+"movimientos",
+JSON.stringify(movimientos)
+);
+
+/* Actualizar saldo visualmente */
+
+document.getElementById("saldoActual").innerHTML =
+saldo.toLocaleString(
+"es-CL",
+{
+style:"currency",
+currency:"CLP"
+}
+);
+
+/* Mensajes  */
+
+document.getElementById("mensaje").innerHTML =
+'<div class="alert alert-success">Depósito realizado correctamente.</div>';
+
+document.getElementById("depositForm").reset();
+
+}
+);
+
+$("#mensaje")
+.hide()
+.html(
+'<div class="alert alert-success">Depósito realizado correctamente.</div>'
+)
+.fadeIn();
+</script>
+
+</body>
+
+</html>
+

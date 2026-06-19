@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transferir Dinero | Forks Wallet</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold text-info">
+FORKS
+</a>
+
+</div>
+
+</nav>
+
+<!-- CONTENIDO -->
+
+<div class="container-fluid py-5 px-4 px-lg-5">
+
+<div class="row justify-content-center">
+
+<div class="col-12 col-lg-10 col-xl-9 col-xxl-8">
+
+<div class="login-card transfer-card">
+    
+<h2 class="text-center mb-4">
+Transferir Dinero
+</h2>
+
+<form id="transferForm">
+
+<div class="card border-0 bg-light mb-4">
+    <div class="card-body">
+
+        <h5 class="mb-0 text-info">
+            Datos del destinatario
+        </h5>
+
+    </div>
+</div>
+
+<!-- NOMBRE -->
+
+<div class="mb-3">
+
+<input
+type="text"
+id="nombre"
+class="form-control"
+placeholder="Nombre o Alias"
+list="contactos"
+required>
+
+<datalist id="contactos">
+
+<option value="Juan Pérez">
+<option value="María González">
+<option value="Carlos Silva">
+<option value="Francisca Soto">
+<option value="Pedro Ramírez">
+
+</datalist>
+
+</div>
+
+<!-- RUT -->
+
+<div class="mb-3">
+
+<input
+type="text"
+id="rut"
+class="form-control"
+placeholder="RUT"
+required>
+
+</div>
+
+<!-- BANCOS -->
+
+<div class="mb-3">
+
+<select
+id="banco"
+class="form-control"
+required>
+
+<option value="">
+Seleccione Banco
+</option>
+
+<option>Banco BICE</option>
+<option>Banco Consorcio</option>
+<option>Banco Corpbanca</option>
+<option>Banco de Chile / Edwards-Citi</option>
+<option>Banco del Desarrollo</option>
+<option>Banco Estado</option>
+<option>Banco Falabella</option>
+<option>Banco Internacional</option>
+<option>Banco Paris</option>
+<option>Banco Ripley</option>
+<option>Banco Santander</option>
+<option>Banco Security</option>
+<option>BCI / MACHBANK</option>
+<option>Coopeuch / Dale</option>
+<option>Copec Pay</option>
+<option>Fintual</option>
+<option>Global66</option>
+<option>HAULMER Prepago</option>
+<option>HSBC Bank</option>
+<option>Itaú</option>
+<option>JP MORGAN</option>
+<option>La Polar Prepago</option>
+<option>Mercado Pago</option>
+<option>MetroMuv</option>
+<option>Prepago Los Héroes</option>
+<option>Prex</option>
+<option>Rabobank</option>
+<option>Scotiabank</option>
+<option>Scotiabank Azul</option>
+<option>SumUp</option>
+<option>Tanner</option>
+<option>TAPP Caja Los Andes</option>
+<option>Tenpo Prepago</option>
+<option>Tricot Prepago</option>
+
+</select>
+
+</div>
+
+<!-- TIPO CUENTA -->
+
+<div class="mb-3">
+
+<select
+id="tipoCuenta"
+class="form-control"
+required>
+
+<option value=""> Seleccione Tipo de Cuenta</option>
+
+<option>Cuenta Corriente</option>
+<option>Cuenta Vista</option>
+<option>Cuenta de Ahorro</option>
+<option>Chequera Electrónica</option>
+
+</select>
+
+</div>
+
+<!-- NUMERO CUENTA -->
+
+<div class="mb-3">
+
+<input
+type="text"
+id="numeroCuenta"
+class="form-control"
+placeholder="N° de Cuenta"
+required>
+
+</div>
+
+<!-- EMAIL -->
+
+<div class="mb-3">
+
+<input
+type="email"
+id="correo"
+class="form-control"
+placeholder="E-mail (opcional)">
+
+</div>
+
+<!-- BOTONES -->
+
+<div class="mt-4">
+
+<button
+type="submit"
+class="btn btn-wallet w-100">
+
+Continuar
+
+</button>
+
+<a
+href="menu.html"
+class="btn btn-secondary w-100 mt-3">
+
+Volver al Menú
+
+</a>
+
+</div>
+
+</form>
+
+<div
+id="mensaje"
+class="mt-4">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/wallet.js"></script>
+
+<script>
+
+const bancoSelect =
+document.getElementById("banco");
+
+const tipoCuentaSelect =
+document.getElementById("tipoCuenta");
+
+/* Cuenta RUT solo para Banco Estado */
+
+bancoSelect.addEventListener(
+"change",
+function(){
+
+tipoCuentaSelect.innerHTML = `
+<option value="">
+Seleccione Tipo de Cuenta
+</option>
+
+<option>
+Cuenta Corriente
+</option>
+
+<option>
+Cuenta Vista
+</option>
+
+<option>
+Cuenta de Ahorro
+</option>
+
+<option>
+Chequera Electrónica
+</option>
+`;
+
+if(this.value === "Banco Estado"){
+
+tipoCuentaSelect.innerHTML += `
+<option>
+Cuenta RUT
+</option>
+`;
+
+}
+
+}
+);
+
+/* Guardar datos y continuar */
+
+document
+.getElementById("transferForm")
+.addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+localStorage.setItem(
+"destinatario",
+document.getElementById("nombre").value
+);
+
+localStorage.setItem(
+"rutDestinatario",
+document.getElementById("rut").value
+);
+
+localStorage.setItem(
+"bancoDestinatario",
+document.getElementById("banco").value
+);
+
+localStorage.setItem(
+"tipoCuentaDestinatario",
+document.getElementById("tipoCuenta").value
+);
+
+localStorage.setItem(
+"numeroCuentaDestinatario",
+document.getElementById("numeroCuenta").value
+);
+
+localStorage.setItem(
+"correoDestinatario",
+document.getElementById("correo").value
+);
+
+let destinatarios =
+JSON.parse(
+localStorage.getItem("destinatarios")
+) || [];
+
+const existe =
+destinatarios.some(
+d => d.rut === document.getElementById("rut").value
+);
+
+if(!existe){
+
+destinatarios.push({
+
+nombre:
+document.getElementById("nombre").value,
+
+rut:
+document.getElementById("rut").value,
+
+banco:
+document.getElementById("banco").value,
+
+tipoCuenta:
+document.getElementById("tipoCuenta").value,
+
+numeroCuenta:
+document.getElementById("numeroCuenta").value,
+
+correo:
+document.getElementById("correo").value,
+
+favorito:false
+
+});
+
+localStorage.setItem(
+"destinatarios",
+JSON.stringify(destinatarios)
+);
+
+}
+window.location.href =
+"confirmtransfer.html";
+
+}
+);
+if(localStorage.getItem("destinatario"))
+
+window.onload = function(){
+
+document.getElementById("nombreDestino").textContent =
+localStorage.getItem("destinatario") || "-";
+
+document.getElementById("rutDestino").textContent =
+localStorage.getItem("rutDestinatario") || "-";
+
+document.getElementById("bancoDestino").textContent =
+localStorage.getItem("bancoDestinatario") || "-";
+
+document.getElementById("tipoCuentaDestino").textContent =
+localStorage.getItem("tipoCuentaDestinatario") || "-";
+
+document.getElementById("numeroCuentaDestino").textContent =
+localStorage.getItem("numeroCuentaDestinatario") || "-";
+
+document.getElementById("correoDestino").textContent =
+localStorage.getItem("correoDestinatario") || "No informado";
+
+};
+
+
+const destinatarioSeleccionado =
+localStorage.getItem(
+"destinatarioSeleccionado"
+);
+
+if(destinatarioSeleccionado){
+
+    document.getElementById("nombre").value =
+    destinatarioSeleccionado;
+
+}
+
+</script>
+
+</script>
+
+</body>
+
+</html>
